@@ -124,7 +124,9 @@ window.PIVA_CONTENT = {
         { title: "Sistemas sob medida", text: "Cadastros, acessos e aprovações.", href: "desenvolvimento-de-sistemas/" },
         { title: "Automação de processos", text: "Tarefas repetitivas e integração de ferramentas.", href: "automacoes/" }
       ]},
-      { heading: "Serviço complementar", items: [
+      { heading: "Outras soluções", items: [
+        { title: "Sites para barbearias", text: "Cortes, equipe e reservas.", href: "sites-para-barbearias/" },
+        { title: "Sites para clínicas de estética", text: "Serviços, avaliações e agenda.", href: "sites-para-clinicas-de-estetica/" },
         { title: "Computer Performance", text: "Formatação, otimização e configuração — parte lógica (software).", href: "./#performance" }
       ]}
     ], proposedTexts: true },
