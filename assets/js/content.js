@@ -41,11 +41,11 @@ window.PIVA_CONTENT = {
     label: "Soluções",
     title: "Não encaixamos seu negócio em uma solução genérica.",
     offers: [
-      { id: "sites", title: "Sites & Landing Pages", tag: null, main: true,
+      { id: "sites", title: "Sites & Landing Pages", href: "criacao-de-sites/", tag: null, main: true,
         text: "Colocamos seu negócio no digital com uma presença profissional, responsiva e construída para facilitar contato, apresentação e conversão." },
-      { id: "sistemas", title: "Sistemas Web", tag: "Quando precisar",
+      { id: "sistemas", title: "Sistemas Web", href: "desenvolvimento-de-sistemas/", tag: "Quando precisar",
         text: "Quando seu negócio precisa de mais do que um site, desenvolvemos soluções sob escopo para organizar processos e operações." },
-      { id: "automacoes", title: "Automações", tag: "Quando precisar",
+      { id: "automacoes", title: "Automações", href: "automacoes/", tag: "Quando precisar",
         text: "Quando existem tarefas repetitivas ou processos manuais, avaliamos oportunidades de automação e integração entre ferramentas." }
     ],
     close: "Hoje pode ser um site. Amanhã, conforme seu negócio cresce, a PIVA pode evoluir a solução com sistemas e automações sob novo escopo."
@@ -118,9 +118,9 @@ window.PIVA_CONTENT = {
         { title: "Landing pages", text: "Campanhas, inscrições e vendas.", href: "landing-pages/" },
         { title: "Sites para revendas", text: "Vitrine e estoque de veículos.", href: "sites-para-revendas/" }
       ]},
-      { heading: "Quando precisar", items: [
-        { title: "Sistemas Web", text: "Soluções sob escopo para organizar processos e operações.", href: "./#solucoes" },
-        { title: "Automações", text: "Automação e integração entre ferramentas para tarefas repetitivas.", href: "./#solucoes" }
+      { heading: "Operação", items: [
+        { title: "Sistemas sob medida", text: "Cadastros, acessos e aprovações.", href: "desenvolvimento-de-sistemas/" },
+        { title: "Automação de processos", text: "Tarefas repetitivas e integração de ferramentas.", href: "automacoes/" }
       ]},
       { heading: "Serviço complementar", items: [
         { title: "Computer Performance", text: "Formatação, otimização e configuração — parte lógica (software).", href: "./#performance" }

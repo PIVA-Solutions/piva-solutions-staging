@@ -439,6 +439,9 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .tab[aria-selected="true"] .tab__n { color: var(--accent); }
 .panel { display: grid; gap: 1.5rem; align-items: center; padding: 1.5rem; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(160deg, rgb(255 255 255 / .04), transparent); }
 .panel[hidden] { display: none; }
+.estimate input { width: 100%; min-width: 0; padding: .65rem .8rem; border: 1px solid var(--muted); border-radius: .65rem; background: var(--bg); color: var(--text); font: inherit; }
+.estimate .panel__copy { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.estimate output { max-width: 100%; overflow-wrap: anywhere; }
 .intro + .panel { margin-top: 2rem; }
 .panel__copy { display: grid; gap: .6rem; justify-items: start; }
 .panel__title { font: 700 1.6rem/1.1 var(--f-display); text-transform: uppercase; }

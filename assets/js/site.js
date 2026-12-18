@@ -220,9 +220,7 @@
           h("span", { class: "lane__icon", "aria-hidden": "true" }, icon(icons[i])),
           h("div", { class: "lane__body" },
             o.tag ? h("p", { class: "chip", text: o.tag }) : proposed(h("p", { class: "chip chip--on", text: "Ponto de partida" })),
-            h("h3", { class: "lane__title" }, o.id === "sites"
-              ? h("a", { class: "link", href: "criacao-de-sites/" }, o.title, arrow())
-              : o.title),
+            h("h3", { class: "lane__title" }, h("a", { class: "link", href: o.href }, o.title, arrow())),
             h("p", { text: o.text })),
           h("span", { class: "lane__beam", "aria-hidden": "true" })))),
         h("p", { class: "aside", text: S.close })));
