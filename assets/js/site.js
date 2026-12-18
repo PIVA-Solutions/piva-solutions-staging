@@ -237,7 +237,7 @@
             h("div", { class: "car__screen" },
               h("span", { class: "car__bar" }, h("i"), h("i"), h("i"), h("span", { class: "car__url", text: p.host })),
               h("img", { src: "assets/projetos/" + p.id + "-desk.jpg", width: "1440", height: "900", alt: "", loading: "lazy", decoding: "async" })),
-            h("div", { class: "car__phone" }, h("img", { src: "assets/projetos/" + p.id + "-mob.jpg", width: "780", height: "1688", alt: "", loading: "lazy", decoding: "async" })),
+            h("div", { class: "car__phone" }, h("img", { srcset: p.phoneSrcset, src: "assets/projetos/" + p.id + "-mob.jpg", width: "390", height: "844", alt: "", loading: "lazy", decoding: "async" })),
             h("span", { class: "car__floor" })),
           h("div", { class: "car__info" },
             h("p", { class: "car__meta" }, h("span", { class: "car__kind", text: p.kind }), h("span", { class: "chip " + ({ "No ar": "chip--live", "Em homologação": "chip--stage" }[p.status] || "chip--demo"), text: p.status })),
@@ -451,7 +451,8 @@
             h("p", { class: "car__meta" }, h("span", { class: "car__kind", text: p.segment }), h("span", { class: "chip chip--soft", text: p.status })),
             h("h3", { class: "product__name", id: p.id, tabindex: "-1", text: p.name }),
             h("p", { text: p.summary }),
-            p.showcase ? h("a", { class: "link", href: "#" + p.id + "-showcase" }, "Ver apresentação", arrow()) : null))))),
+            p.showcase ? h("a", { class: "link", href: "#" + p.id + "-showcase" }, "Ver apresentação", arrow())
+              : p.url ? h("a", { class: "link", href: p.url }, "Acessar o PIVA Agenda", arrow()) : null))))),
         h("p", { class: "aside", text: "O catálogo é extensível: novos produtos entram como itens de dados, sem mudar o layout." })));
     const out = [head, catalog];
     for (const p of P.catalog.filter((x) => x.showcase)) out.push(showcase(p));

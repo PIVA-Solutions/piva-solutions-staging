@@ -167,10 +167,11 @@ window.PIVA_CONTENT = {
       },
       {
         id: "piva-agenda",
+        url: "https://agenda.pivasolutions.com.br/",
         name: "PIVA Agenda",
         segment: "Negócios que atendem com hora marcada",
         status: "Em demonstração",
-        summary: "Agendamento online que entra no site do cliente: a pessoa escolhe os serviços e o horário e recebe a confirmação por e-mail; o estabelecimento acompanha tudo em um painel.",
+        summary: "O cliente agenda pelo site e recebe a confirmação por e-mail. A equipe gerencia horários, serviços, expediente e repasses no painel. A prévia usa dados fictícios.",
         proposed: true
       }
     ]
@@ -197,15 +198,15 @@ window.PIVA_CONTENT = {
       { id: "fmil", name: "FMil Sports", kind: "Site institucional", group: "clientes", status: "Em homologação",
         text: "Agência de gerenciamento de carreira de atletas de futebol, com os atletas representados.",
         url: "https://fmil.pivasolutions.com.br", host: "fmil.pivasolutions.com.br" },
-      { id: "dominari", name: "Dominari Barber Club", kind: "Site + agenda", group: "clientes", status: "Em homologação",
+      { id: "dominari", phoneSrcset: "assets/projetos/dominari-phone.png 1x, assets/projetos/dominari-phone@2x.png 2x, assets/projetos/dominari-mob.jpg 3x", name: "Dominari Barber Club", kind: "Site + agenda", group: "clientes", status: "Em homologação",
         text: "Barbearia na Penha, em São Paulo. Escolha de serviços e barbeiro, com horários fictícios na demonstração.",
         url: "https://dominari.pivasolutions.com.br", host: "dominari.pivasolutions.com.br" },
       { id: "piva-motors", name: "PIVA Motors", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
         text: "Plataforma para concessionárias e lojas de veículos: estoque pesquisável, administração e dashboard.",
         url: "https://piva-motors.pivasolutions.com.br", host: "piva-motors.pivasolutions.com.br", more: "produtos.html#piva-motors" },
       { id: "agenda", name: "PIVA Agenda", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
-        text: "Agendamento online dentro do site do cliente, com confirmação por e-mail e painel. Na foto, em uso no Espaço Delicatto.",
-        url: "https://delicatto.pivasolutions.com.br", host: "em uso no Espaço Delicatto", more: "produtos.html#piva-agenda" }
+        text: "Painel de agendamentos, serviços, equipe e repasses. A prévia mostra horários fictícios.",
+        url: "https://agenda.pivasolutions.com.br/", host: "agenda.pivasolutions.com.br", more: "produtos.html#piva-agenda" }
     ]
   }
 };
