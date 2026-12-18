@@ -3,6 +3,7 @@
   const C = window.PIVA_CONTENT;
   const body = document.body;
   const page = body.dataset.page || "home";
+  const siteRoot = body.dataset.root || "";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -66,8 +67,8 @@
   }
 
   function header() {
-    const brand = h("a", { class: "brand", href: "./", "aria-label": "PIVA Solutions, início" },
-      h("img", { class: "brand__mark", src: "assets/img/symbol-piva-64.png", width: "64", height: "64", alt: "" }),
+    const brand = h("a", { class: "brand", href: siteRoot || "./", "aria-label": "PIVA Solutions, início" },
+      h("img", { class: "brand__mark", src: siteRoot + "assets/img/symbol-piva-64.png", width: "64", height: "64", alt: "" }),
       h("span", { class: "brand__name" }, "PIVA", h("span", { class: "brand__sub", text: " Solutions" })));
 
     const items = C.megaMenu.slice();
@@ -76,7 +77,7 @@
     for (const item of items) {
       const li = h("li", { class: "nav__item" });
       if (!item.columns) {
-        const a = h("a", { class: "nav__link", href: item.href, text: item.label });
+        const a = h("a", { class: "nav__link", href: siteRoot + item.href, text: item.label });
         if (item.proposed) proposed(a);
         li.append(a);
       } else {
@@ -87,7 +88,7 @@
           h("div", { class: "mega__inner" }, item.columns.map((col) => h("div", { class: "mega__col" },
             h("p", { class: "mega__heading", text: col.heading }),
             h("ul", null, col.items.map((it) => h("li", null,
-              h("a", { class: "mega__entry", href: it.href },
+              h("a", { class: "mega__entry", href: siteRoot + it.href },
                 h("span", { class: "mega__title" }, it.title, it.badge ? h("span", { class: "chip chip--soft", text: it.badge }) : null),
                 h("span", { class: "mega__text", text: it.text })))))))));
         if (item.proposed || item.proposedTexts) proposed(panel);
@@ -221,7 +222,9 @@
           h("span", { class: "lane__icon", "aria-hidden": "true" }, icon(icons[i])),
           h("div", { class: "lane__body" },
             o.tag ? h("p", { class: "chip", text: o.tag }) : proposed(h("p", { class: "chip chip--on", text: "Ponto de partida" })),
-            h("h3", { class: "lane__title", text: o.title }),
+            h("h3", { class: "lane__title" }, o.id === "sites"
+              ? h("a", { class: "link", href: "criacao-de-sites/" }, o.title, arrow())
+              : o.title),
             h("p", { text: o.text })),
           h("span", { class: "lane__beam", "aria-hidden": "true" })))),
         h("p", { class: "aside", text: S.close })));
@@ -415,9 +418,9 @@
     return h("footer", { class: "site-footer" },
       h("div", { class: "wrap site-footer__grid" },
         h("div", null,
-          h("img", { class: "site-footer__logo", src: "assets/img/logo-piva-solutions-360.png", width: "360", height: "150", alt: "PIVA Solutions", loading: "lazy" }),
+          h("img", { class: "site-footer__logo", src: siteRoot + "assets/img/logo-piva-solutions-360.png", width: "360", height: "150", alt: "PIVA Solutions", loading: "lazy" }),
           h("p", { class: "site-footer__services", text: C.footerServices }),
-          h("p", { class: "site-footer__legal" }, h("a", { href: "privacidade/" }, "Política de Privacidade"))),
+          h("p", { class: "site-footer__legal" }, h("a", { href: siteRoot + "privacidade/" }, "Política de Privacidade"))),
         h("div", null,
           h("p", { class: "site-footer__heading", id: "footer-contact", text: "Contato" }),
           h("ul", { class: "site-footer__channels", "aria-labelledby": "footer-contact" },
@@ -507,9 +510,10 @@
     return h("div", { class: "device", "aria-hidden": "true" }, h("div", { class: "device__bar" }, h("i"), h("i"), h("i")), inner);
   }
 
-  const main = h("main", { id: "conteudo" });
+  // Páginas de serviço entregam o conteúdo completo no HTML.
+  const main = body.querySelector("main#conteudo") || h("main", { id: "conteudo" });
   if (page === "produtos") main.append(...productsPage());
-  else main.append(hero(), problem(), solutions(), projects(), audience(), process(), why(), perf(), contact(), faq());
+  if (page === "home") main.append(hero(), problem(), solutions(), projects(), audience(), process(), why(), perf(), contact(), faq());
 
   const stops = [...main.querySelectorAll("[data-stop]")].map((el) => ({ id: el.id, label: el.dataset.stop, el }));
   const scenery = h("div", { class: "scenery", "aria-hidden": "true" }, h("span", { class: "scenery__glow" }), h("span", { class: "scenery__grain" }));

@@ -114,7 +114,7 @@ window.PIVA_CONTENT = {
   megaMenu: [
     { id: "solucoes", label: "Soluções", columns: [
       { heading: "Presença digital", items: [
-        { title: "Sites & Landing Pages", text: "Presença profissional, responsiva e feita para facilitar o contato.", href: "./#solucoes" }
+        { title: "Sites & Landing Pages", text: "Presença profissional, responsiva e feita para facilitar o contato.", href: "criacao-de-sites/" }
       ]},
       { heading: "Quando precisar", items: [
         { title: "Sistemas Web", text: "Soluções sob escopo para organizar processos e operações.", href: "./#solucoes" },
