@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" href="../assets/img/symbol-piva-64.png">
   <link rel="apple-touch-icon" href="../assets/img/symbol-piva-180.png">
   <link rel="stylesheet" href="../assets/css/site.css?v=1.6.0">
-  <link rel="stylesheet" href="../assets/css/agenda.css?v=1.0.0">
+  <link rel="stylesheet" href="../assets/css/agenda.css?v=1.0.1">
   <script src="../assets/js/content.js?v=1.7.0" defer></script>
   <script src="../assets/js/site.js?v=1.7.0" defer></script>
   <script type="application/ld+json">
@@ -46,7 +46,7 @@
     }
   }
   </script>
-  <script src="../assets/js/agenda-demo.js?v=1.0.0" defer></script>
+  <script src="../assets/js/agenda-demo.js?v=1.0.1" defer></script>
 </head>
 <body data-page="piva-agenda" data-root="../">
 <noscript><div class="wrap"><a class="link" href="../">Voltar à PIVA Solutions</a></div></noscript>
@@ -83,10 +83,11 @@
           <label><input type="radio" name="servico" value="30" checked> Corte <span>30 min</span></label>
           <label><input type="radio" name="servico" value="60"> Corte e barba <span>60 min</span></label>
         </fieldset>
-        <div>
-          <p id="horarios-label">Horários de início disponíveis</p>
-          <output aria-labelledby="horarios-label" aria-live="polite" aria-atomic="true"></output>
-        </div>
+        <fieldset>
+          <legend>Escolha um horário de início</legend>
+          <div class="agenda-slots"></div>
+          <output aria-live="polite" aria-atomic="true"></output>
+        </fieldset>
       </div>
       <p class="aside">Exemplo com horários fictícios, em intervalos de 30 minutos. A simulação não faz reservas. No site, após concluir o agendamento, o cliente recebe a confirmação por e-mail.</p>
     </div>
