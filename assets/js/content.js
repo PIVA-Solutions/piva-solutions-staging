@@ -131,7 +131,7 @@ window.PIVA_CONTENT = {
     { id: "produtos", label: "Produtos", proposed: true, columns: [
       { heading: "Plataformas PIVA", items: [
         { title: "PIVA Motors", text: "Plataforma para concessionárias e lojas de veículos.", href: "produtos.html#piva-motors", badge: "Em desenvolvimento" },
-        { title: "PIVA Agenda", text: "Agendamento online dentro do site do cliente.", href: "produtos.html#piva-agenda", badge: "Em demonstração" }
+        { title: "PIVA Agenda", text: "Agendamento online dentro do site do cliente.", href: "piva-agenda/", badge: "Em demonstração" }
       ]},
       { heading: "Catálogo", items: [
         { title: "Catálogo de produtos", text: "Todos os produtos PIVA em um só lugar.", href: "produtos.html#catalogo" }
@@ -167,7 +167,7 @@ window.PIVA_CONTENT = {
       },
       {
         id: "piva-agenda",
-        url: "https://agenda.pivasolutions.com.br/",
+        url: "piva-agenda/",
         name: "PIVA Agenda",
         segment: "Negócios que atendem com hora marcada",
         status: "Em demonstração",
@@ -206,7 +206,7 @@ window.PIVA_CONTENT = {
         url: "https://piva-motors.pivasolutions.com.br", host: "piva-motors.pivasolutions.com.br", more: "produtos.html#piva-motors" },
       { id: "agenda", name: "PIVA Agenda", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
         text: "Painel de agendamentos, serviços, equipe e repasses. A prévia mostra horários fictícios.",
-        url: "https://agenda.pivasolutions.com.br/", host: "agenda.pivasolutions.com.br", more: "produtos.html#piva-agenda" }
+        url: "https://agenda.pivasolutions.com.br/", host: "agenda.pivasolutions.com.br", more: "piva-agenda/" }
     ]
   }
 };

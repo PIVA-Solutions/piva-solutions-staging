@@ -452,7 +452,7 @@
             h("h3", { class: "product__name", id: p.id, tabindex: "-1", text: p.name }),
             h("p", { text: p.summary }),
             p.showcase ? h("a", { class: "link", href: "#" + p.id + "-showcase" }, "Ver apresentação", arrow())
-              : p.url ? h("a", { class: "link", href: p.url }, "Acessar o PIVA Agenda", arrow()) : null))))),
+              : p.url ? h("a", { class: "link", href: p.url }, "Conhecer o PIVA Agenda", arrow()) : null))))),
         h("p", { class: "aside", text: "O catálogo é extensível: novos produtos entram como itens de dados, sem mudar o layout." })));
     const out = [head, catalog];
     for (const p of P.catalog.filter((x) => x.showcase)) out.push(showcase(p));
