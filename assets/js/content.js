@@ -114,7 +114,9 @@ window.PIVA_CONTENT = {
   megaMenu: [
     { id: "solucoes", label: "Soluções", columns: [
       { heading: "Presença digital", items: [
-        { title: "Sites & Landing Pages", text: "Presença profissional, responsiva e feita para facilitar o contato.", href: "criacao-de-sites/" }
+        { title: "Criação de sites", text: "Sites institucionais e portfólios.", href: "criacao-de-sites/" },
+        { title: "Landing pages", text: "Campanhas, inscrições e vendas.", href: "landing-pages/" },
+        { title: "Sites para revendas", text: "Vitrine e estoque de veículos.", href: "sites-para-revendas/" }
       ]},
       { heading: "Quando precisar", items: [
         { title: "Sistemas Web", text: "Soluções sob escopo para organizar processos e operações.", href: "./#solucoes" },

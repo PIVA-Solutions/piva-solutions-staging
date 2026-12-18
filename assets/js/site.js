@@ -486,6 +486,7 @@
         h("div", { class: "showcase__stage" }, tabs, panels),
         h("ul", { class: "proof proof--col" }, p.principles.map((t) => h("li", null, check(), t))),
         h("div", { class: "finish__actions" }, waBtn("primary magnetic"), btn("Ver a demonstração", "https://piva-motors.pivasolutions.com.br", " do PIVA Motors (abre em nova aba)", "ghost")),
+        h("a", { class: "link", href: "sites-para-revendas/" }, "Conhecer os sites para lojas de veículos", arrow()),
         h("p", { class: "aside", text: "Telas reais da demonstração do PIVA Motors. Os veículos, preços e números são dados ilustrativos da demonstração." }))));
   }
 
