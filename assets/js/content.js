@@ -97,10 +97,11 @@ window.PIVA_CONTENT = {
 
   contact: {
     title: "Vamos conversar sobre o seu projeto.",
-    text: "Conte um pouco sobre o seu negócio e vamos entender juntos o que faz sentido para você."
+    text: "A PIVA fica em São Paulo e atende empresas de todo o Brasil por WhatsApp, e-mail ou telefone. Conte o que você quer resolver e como sua equipe trabalha hoje."
   },
 
   faq: [
+    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Nosso atendimento é remoto em todo o Brasil. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
     ["Preciso fornecer textos e fotos?", "Sim. As informações do seu negócio, como serviços, preços, contatos, fotos e materiais, vêm de você. A gente organiza, melhora a clareza e adapta para o site. Uma rodada de revisão textual está incluída e você aprova o conteúdo antes da publicação."],
     ["Domínio e hospedagem ficam no meu nome?", "Sim. O domínio e a hospedagem ficam no seu nome e são pagos diretamente por você aos fornecedores. A PIVA ajuda na escolha, configuração e publicação."],
     ["Eu recebo o código do meu site?", "Sim. Em sites e landing pages, o código-fonte está incluído por padrão e é entregue conforme as condições do projeto."],
@@ -109,6 +110,7 @@ window.PIVA_CONTENT = {
     ["Eu preciso entender de tecnologia?", "Você não precisa entender de tecnologia. A gente cuida da parte técnica e trabalha com as informações que você conhece melhor: as do seu negócio."]
   ],
 
+  coverage: "São Paulo, SP · Atendimento remoto em todo o Brasil",
   footerServices: "Sites • Landing Pages • Sistemas • Automações • Computer Performance",
 
   megaMenu: [
@@ -196,7 +198,7 @@ window.PIVA_CONTENT = {
         text: "Agência de gerenciamento de carreira de atletas de futebol, com os atletas representados.",
         url: "https://fmil.pivasolutions.com.br", host: "fmil.pivasolutions.com.br" },
       { id: "dominari", name: "Dominari Barber Club", kind: "Site + agenda", group: "clientes", status: "Em homologação",
-        text: "Barbearia na Penha (SP): corte, barba e horário marcado, escolhendo serviço, barbeiro e horário.",
+        text: "Barbearia na Penha, em São Paulo. Escolha de serviços e barbeiro, com horários fictícios na demonstração.",
         url: "https://dominari.pivasolutions.com.br", host: "dominari.pivasolutions.com.br" },
       { id: "piva-motors", name: "PIVA Motors", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
         text: "Plataforma para concessionárias e lojas de veículos: estoque pesquisável, administração e dashboard.",

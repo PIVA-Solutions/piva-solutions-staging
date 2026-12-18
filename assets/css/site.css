@@ -352,7 +352,7 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .gears { display: grid; }
 .gear { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); transition: opacity .4s; }
 .gear__n { font: 700 2.1rem/1 var(--f-display); font-stretch: 80%; color: var(--dim); transition: color .4s, text-shadow .4s; }
-.gear__title { font: 700 1.45rem/1.1 var(--f-display); text-transform: uppercase; margin-bottom: .4rem; }
+.gear__title { font: 700 clamp(1.2rem, 6vw, 1.45rem)/1.1 var(--f-display); text-transform: uppercase; margin-bottom: .4rem; }
 .gear p { color: var(--muted); }
 .gear.is-on .gear__n { color: var(--accent); text-shadow: 0 0 24px rgb(34 193 247 / .6); }
 @media (min-width: 64rem) {
@@ -421,6 +421,8 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .hero--page { min-height: auto; padding-block: clamp(4rem, 10vw, 7rem) clamp(2rem, 5vw, 3rem); }
 .catalog__grid { display: grid; gap: 1.5rem; margin-top: 2rem; }
 .product { display: grid; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgb(255 255 255 / .05), rgb(255 255 255 / .012)); border: 1px solid rgb(255 255 255 / .08); }
+#sao-paulo .product { grid-template-rows: auto 1fr; }
+#sao-paulo .product__shot { aspect-ratio: 16 / 10; }
 .product__shot { aspect-ratio: 16 / 9; overflow: hidden; background: #050b12; }
 .product__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease-out); }
 .product.is-lit .product__shot img { transform: scale(1.04); }

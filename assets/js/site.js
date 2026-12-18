@@ -256,7 +256,8 @@
 
     const section = proposed(h("section", { class: "scene garage", id: "projetos", "aria-labelledby": "projects-title", tabindex: "-1", "data-stop": "Projetos" },
       h("div", { class: "wrap garage__head" },
-        h("div", null, km(3, P.label), title("h2", "title--lg", P.title, P.titleAccent, "projects-title"), h("p", { class: "intro", text: P.lead })),
+        h("div", null, km(3, P.label), title("h2", "title--lg", P.title, P.titleAccent, "projects-title"), h("p", { class: "intro", text: P.lead }),
+          h("a", { class: "link", href: "criacao-de-sites/#sao-paulo" }, "Ver projetos em São Paulo", arrow())),
         h("div", { class: "garage__controls" }, filters, h("div", { class: "garage__nav" }, count, prev, next))),
       h("div", { class: "garage__rail" }, track)));
 
@@ -416,6 +417,7 @@
         h("div", null,
           h("img", { class: "site-footer__logo", src: siteRoot + "assets/img/logo-piva-solutions-360.png", width: "360", height: "150", alt: "PIVA Solutions", loading: "lazy" }),
           h("p", { class: "site-footer__services", text: C.footerServices }),
+          h("p", { class: "site-footer__legal", text: C.coverage }),
           h("p", { class: "site-footer__legal", text: "© " + new Date().getFullYear() + " PIVA Solutions. Todos os direitos reservados." }),
           h("p", { class: "site-footer__legal" }, h("a", { href: siteRoot + "privacidade/" }, "Política de Privacidade"))),
         h("div", null,
