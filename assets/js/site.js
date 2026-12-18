@@ -156,7 +156,6 @@
 
   function hero() {
     const H = C.hero;
-    const full = H.title + " " + H.titleAccent;
     const marquee = h("div", { class: "marquee", "aria-hidden": "true" },
       h("div", { class: "marquee__track" }, [0, 1, 2, 3].flatMap(() => C.strip.map((x) => h("span", { class: "marquee__item" }, h("span", { class: "plate", text: x }), h("span", { class: "marquee__sep" }))))));
 
@@ -181,9 +180,8 @@
         h("div", { class: "hero__copy" },
           h("p", { class: "eyebrow" }, h("span", { class: "eyebrow__led", "aria-hidden": "true" }), H.eyebrow),
           h("h1", { class: "hero__title", id: "hero-title" },
-            h("span", { class: "sr-only", text: full }),
-            h("span", { class: "line", "aria-hidden": "true" }, h("span", { class: "line__in scramble", text: H.title })),
-            h("span", { class: "line line--accent", "aria-hidden": "true" }, h("span", { class: "line__in scramble", text: H.titleAccent }))),
+            h("span", { class: "line" }, h("span", { class: "line__in", text: H.title })), " ",
+            h("span", { class: "line line--accent" }, h("span", { class: "line__in", text: H.titleAccent }))),
           h("p", { class: "hero__lead", text: H.lead }),
           h("div", { class: "hero__actions" }, waBtn("primary magnetic"), proposed(btn("Ver projetos", "#projetos", null, "ghost"))),
           h("ul", { class: "proof", "aria-label": "Como a PIVA trabalha" }, H.proof.map((p) => h("li", null, check(), p)))),
@@ -420,6 +418,7 @@
         h("div", null,
           h("img", { class: "site-footer__logo", src: siteRoot + "assets/img/logo-piva-solutions-360.png", width: "360", height: "150", alt: "PIVA Solutions", loading: "lazy" }),
           h("p", { class: "site-footer__services", text: C.footerServices }),
+          h("p", { class: "site-footer__legal", text: "© " + new Date().getFullYear() + " PIVA Solutions. Todos os direitos reservados." }),
           h("p", { class: "site-footer__legal" }, h("a", { href: siteRoot + "privacidade/" }, "Política de Privacidade"))),
         h("div", null,
           h("p", { class: "site-footer__heading", id: "footer-contact", text: "Contato" }),
@@ -579,28 +578,6 @@
     document.querySelectorAll(".scene > .wrap, .garage__rail, .lane, .sign, .pillar, .bay").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
   }
   setTimeout(() => body.classList.add("is-ignited"), 60);
-
-  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[]#$%&*+=";
-  function scramble(el, delay) {
-    const final = el.textContent;
-    if (reduceMotion) return;
-    const start = performance.now() + delay, dur = 900;
-    el.textContent = final.replace(/\S/g, " ");
-    const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / dur));
-      const done = Math.floor(t * final.length);
-      let out = "";
-      for (let i = 0; i < final.length; i++) {
-        const c = final[i];
-        out += i < done || c === " " ? c : (t > 0 ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : " ");
-      }
-      el.textContent = out;
-      if (t < 1) requestAnimationFrame(tick); else el.textContent = final;
-    };
-    requestAnimationFrame(tick);
-    setTimeout(() => { el.textContent = final; }, delay + dur + 600);
-  }
-  document.querySelectorAll(".scramble").forEach((el, i) => scramble(el, 150 + i * 350));
 
   const term = document.querySelector(".term");
   if (term) {

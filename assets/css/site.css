@@ -539,7 +539,6 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .is-ignited .hero__mesh { opacity: 1; }
 .hero__title { font-stretch: 85%; }
 .line__in { filter: none; }
-.scramble { white-space: pre-wrap; }
 .hero__stage { position: relative; width: min(100%, 34rem); aspect-ratio: 1 / .9; justify-self: center; --px: 0; --py: 0; }
 .win, .term { position: absolute; border-radius: 16px; overflow: hidden; border: 1px solid rgb(170 225 250 / .16); box-shadow: 0 40px 90px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .12); transition: transform .5s var(--ease-out); }
 .win { right: 0; top: 0; width: 86%; background: linear-gradient(160deg, rgb(30 52 72 / .55), rgb(8 16 26 / .75)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px)); }
