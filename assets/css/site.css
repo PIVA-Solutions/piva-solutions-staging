@@ -769,7 +769,10 @@ body.show-proposed [data-proposed] { outline: 0; }
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) { .step.is-on .mark__t { color: var(--on-accent); } }
 .step.is-on .mark::before { transform: none; }
 .more { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; margin-top: .4rem; font-size: .95rem; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: .3em; transition: text-decoration-color .2s; }
-.more:hover { text-decoration-color: var(--accent); }
+.more:hover, .more--on { text-decoration-color: var(--accent); }
+.step .more { display: flex; width: fit-content; max-width: 30rem; }
+.step .more + .more { margin-top: 0; }
+.hero__note { margin-top: 1rem; max-width: 30rem; font-size: .92rem; color: var(--muted); }
 
 .band { padding-block: clamp(4.5rem, 14vw, 9rem); border-top: 1px solid var(--rule); }
 .h2 { font: 700 clamp(1.9rem, 8vw, 3.5rem)/1.05 var(--f-display); text-transform: uppercase; text-wrap: balance; }
