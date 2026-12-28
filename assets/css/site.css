@@ -805,6 +805,7 @@ body.show-proposed [data-proposed] { outline: 0; }
   .cases { grid-template-columns: 1fr 1fr; gap: 3.5rem 2.5rem; }
   .how__steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
 }
+@media (min-width: 64rem) { .cases { grid-template-columns: repeat(6, 1fr); } .case { grid-column: span 2; } .case:nth-child(-n+2) { grid-column: span 3; } }
 @media (min-width: 56.25rem) {
   .story { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.5rem; }
   .open { grid-column: 1; grid-row: 1; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: 4rem; }
