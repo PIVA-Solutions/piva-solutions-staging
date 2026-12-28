@@ -200,7 +200,7 @@ a { color: inherit; }
   justify-content: center;
   width: 100%;
   min-height: 3.5rem;
-  padding: 0.9rem 1rem; /* keeps "Falar com a PIVA →" on one line inside the 320px Computer Performance card */
+  padding: 0.9rem 1rem;
   border: 1px solid var(--c-accent);
   border-radius: var(--radius);
   background: var(--c-accent);
@@ -471,34 +471,6 @@ a { color: inherit; }
   .step__num { grid-row: auto; margin-bottom: 0.5rem; }
 }
 .process__note { margin-top: 2rem; max-width: 44rem; font-size: 0.9375rem; color: var(--c-muted); }
-
-/* ---------- 07 Computer Performance (secondary) ---------- */
-.perf__card {
-  display: grid;
-  gap: 1.75rem;
-  padding: clamp(1.4rem, 4vw, 2.25rem);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
-  background: var(--c-surface);
-}
-.perf__title { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.1; }
-.perf__text { margin-top: 0.75rem; max-width: 40rem; color: var(--c-muted); }
-.perf__trust { display: grid; gap: 0.5rem; margin-top: 1.25rem; font-size: 0.9375rem; }
-.perf__trust li { display: flex; align-items: center; gap: 0.6rem; }
-.perf__trust li::before {
-  content: "";
-  flex: none;
-  width: 0.7rem;
-  height: 0.38rem;
-  margin-top: -0.2rem;
-  border-left: 2px solid var(--c-accent);
-  border-bottom: 2px solid var(--c-accent);
-  transform: rotate(-45deg);
-}
-.perf__scope { margin-top: 1rem; font-size: 0.875rem; color: var(--c-negative); }
-@media (min-width: 900px) {
-  .perf__card { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
-}
 
 /* ---------- 08 Projects (template only, not rendered) ---------- */
 .project-list { display: grid; gap: 1rem; margin-top: 2rem; }

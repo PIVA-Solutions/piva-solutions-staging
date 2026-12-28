@@ -324,6 +324,7 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .car__bar { display: flex; align-items: center; gap: .3rem; height: 1.35rem; padding-inline: .55rem; background: #121b25; }
 .car__bar i { width: .38rem; height: .38rem; border-radius: 50%; background: rgb(255 255 255 / .22); }
 .car__url { margin-left: .5rem; padding: .1rem .55rem; border-radius: 999px; background: rgb(255 255 255 / .06); font-size: .62rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car__stage--solo .car__screen { left: 8%; top: 10%; width: 84%; }
 .car__screen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .car__phone { position: absolute; right: 6%; bottom: 9%; width: 22%; aspect-ratio: 9 / 19.5; border-radius: 16px; padding: 3px; background: linear-gradient(160deg, #3a4654, #0b1118 45%, #222c38); box-shadow: 0 24px 40px rgb(0 0 0 / .65); transition: transform .6s var(--ease-out); }
 .car__phone img { width: 100%; height: 100%; border-radius: 13px; object-fit: cover; object-position: top; }
@@ -370,20 +371,6 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .pillar p { color: var(--muted); }
 .pillar.lg.is-lit { border-radius: 18px; }
 @media (min-width: 48rem) { .pillars { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
-
-.perf { padding-block: clamp(3rem, 7vw, 5rem); }
-.perf__row { display: grid; gap: 1.5rem; padding-block: 2.5rem; border-block: 1px dashed var(--line-2); }
-.perf__icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 14px; color: var(--accent); background: rgb(34 193 247 / .08); border: 1px solid rgb(34 193 247 / .25); }
-.perf__icon .ico { width: 1.6rem; height: 1.6rem; }
-.perf__title { font: 700 1.8rem/1.05 var(--f-display); text-transform: uppercase; margin-bottom: .6rem; }
-.perf__body > p { color: var(--muted); max-width: 44rem; }
-.perf__trust { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; }
-.perf__trust li { display: inline-flex; align-items: center; gap: .4rem; }
-.perf__trust .ico { color: var(--accent); }
-.perf__body .perf__scope { margin-top: .75rem; font-size: .9rem; color: var(--dim); }
-.perf .km { margin-bottom: .6rem; }
-.perf__row > .btn { justify-self: start; }
-@media (min-width: 64rem) { .perf__row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 2.5rem; } }
 
 .finish { text-align: center; overflow: clip; }
 .finish__inner { display: grid; justify-items: center; }
@@ -695,4 +682,11 @@ body.show-proposed [data-proposed] { outline: 0; }
   .showcase .panel[hidden] { display:grid !important; }
   .wf--card, .term__line { opacity:1; transform:none; }
   .term__txt::after { content:attr(data-type); }
+}
+
+/* Auditoria 23/12: em telas estreitas, botão longo quebra linha em vez de alargar a coluna */
+.finish__inner { grid-template-columns: minmax(0, 1fr); }
+.finish__inner > * { max-width: 100%; }
+@media (max-width: 30rem) {
+  .btn { white-space: normal; text-align: center; line-height: 1.25; }
 }
