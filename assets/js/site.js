@@ -34,12 +34,20 @@
       headerEl.classList.toggle("mega-open", triggers.some((x) => x.getAttribute("aria-expanded") === "true"));
     };
     const closeAll = (except) => triggers.forEach((t) => { if (t !== except) setOpen(t, false); });
-    const setDrawer = (open) => {
+    // O botão voltar do aparelho fecha o menu em vez de sair da página.
+    const setDrawer = (open, how) => {
+      const was = menuBtn.getAttribute("aria-expanded") === "true";
       menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.querySelector(".sr-only").textContent = open ? "Fechar menu" : "Menu";
       headerEl.classList.toggle("drawer-open", open);
       document.documentElement.classList.toggle("no-scroll", open);
       if (!open) closeAll();
+      if (open && !was) history.pushState({ pivaMenu: true }, "");
+      else if (!open && was && history.state && history.state.pivaMenu) {
+        if (how === "link") history.replaceState(null, ""); else if (how !== "pop") history.back();
+      }
     };
+    addEventListener("popstate", () => { if (menuBtn.getAttribute("aria-expanded") === "true") setDrawer(false, "pop"); });
     for (const t of triggers) {
       t.addEventListener("click", () => { const open = t.getAttribute("aria-expanded") !== "true"; if (mq.matches) closeAll(t); setOpen(t, open); });
       const li = t.parentElement;
@@ -47,7 +55,7 @@
       li.addEventListener("pointerleave", (e) => { if (!mq.matches || e.pointerType !== "mouse") return; clearTimeout(timer); timer = setTimeout(() => setOpen(t, false), 220); });
     }
     menuBtn.addEventListener("click", () => setDrawer(menuBtn.getAttribute("aria-expanded") !== "true"));
-    nav.addEventListener("click", (e) => { if (e.target.closest("a")) { closeAll(); setDrawer(false); } });
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) { closeAll(); setDrawer(false, "link"); } });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
       const open = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
@@ -74,7 +82,7 @@
       const max = track.scrollWidth - track.clientWidth - 2;
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max;
-      const n = bays().length, idx = Math.min(n, Math.round(track.scrollLeft / step()) + 1);
+      const n = bays().length, idx = max > 2 && track.scrollLeft >= max ? n : Math.min(n, Math.round(track.scrollLeft / step()) + 1);
       count.textContent = String(idx).padStart(2, "0") + " / " + String(n).padStart(2, "0");
     };
     prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
