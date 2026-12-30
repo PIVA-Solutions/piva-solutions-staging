@@ -298,73 +298,26 @@
     el.classList.add("is-lit"); setTimeout(() => el.classList.remove("is-lit"), 900);
   });
 
-  // Rota P, a assinatura da home: a linha acompanha a rolagem e as luzes das etapas acumulam.
-  const routeSvg = document.querySelector(".route");
-  if (routeSvg) {
-    const col = routeSvg.parentNode, prog = routeSvg.querySelector(".route__prog"), ctl = col.querySelector(".runctl");
-    const nodes = [...routeSvg.querySelectorAll(".node")], labels = [...routeSvg.querySelectorAll(".route__lbl")], steps = [...document.querySelectorAll(".step")];
+  // Progresso das etapas da home: uma linha reta acompanha a rolagem e acende as etapas, que ficam acesas.
+  const rail = document.querySelector(".rail");
+  if (rail) {
+    const steps = [...rail.querySelectorAll(".step")];
     const still = window.matchMedia("(prefers-reduced-motion: reduce)"), wide = window.matchMedia("(min-width: 56.25rem)");
-    const L = prog.getTotalLength(), last = nodes.length - 1;
-    routeSvg.style.setProperty("--len", L + "px");
-    prog.style.strokeDasharray = L;
-    const nodeLen = nodes.map((n) => {
-      const cx = +n.dataset.cx, cy = +n.dataset.cy; let best = 0, bd = Infinity;
-      for (let s = 0; s <= L; s += 1) { const p = prog.getPointAtLength(s), d = (p.x - cx) ** 2 + (p.y - cy) ** 2; if (d < bd) { bd = d; best = s; } }
-      return best;
-    });
-    let S = [], drawn = -1, reached = -2, running = null, queued = false;
-    const docTop = (el) => el.getBoundingClientRect().top + scrollY;
-    const anchors = () => {
-      const top = wide.matches ? 0 : document.querySelector(".site-header").offsetHeight + col.offsetHeight;
-      const readY = wide.matches ? innerHeight * 0.55 : top + (innerHeight - top) * 0.3;
-      S = [0];
-      for (let i = 1; i < steps.length; i++) S[i] = Math.max(S[i - 1] + 1, docTop(steps[i]) - readY);
-      S.push(S[last] + innerHeight * 0.25);
-    };
-    const lenAt = (y) => {
-      const pts = nodeLen.map((nl, i) => [S[i], nl]).concat([[S[last + 1], L]]);
-      if (y <= pts[0][0]) return pts[0][1];
-      for (let k = 1; k < pts.length; k++) if (y <= pts[k][0]) { const [y0, l0] = pts[k - 1], [y1, l1] = pts[k]; return l0 + (l1 - l0) * (y - y0) / (y1 - y0); }
-      return L;
-    };
-    const boots = new Map();
-    const setReached = (i, boot) => {
-      if (i === reached) return;
-      const prev = reached; reached = i;
-      nodes.forEach((n, k) => {
-        const on = k <= i;
-        n.classList.toggle("is-on", on); labels[k].classList.toggle("is-on", on); steps[k].classList.toggle("is-on", on);
-        clearTimeout(boots.get(n));
-        if (on && k > prev && boot) { n.classList.add("is-boot"); boots.set(n, setTimeout(() => n.classList.remove("is-boot"), 380)); }
-        else if (!on) n.classList.remove("is-boot");
-      });
-      const run = i === last && !still.matches;
-      if (run !== running) { running = run; col.classList.toggle("is-running", run); routeSvg.classList.toggle("is-running", run); }
-    };
+    let queued = false, last = -1;
     const frame = () => {
       queued = false;
-      const len = lenAt(scrollY);
-      if (Math.abs(len - drawn) >= 0.25) { drawn = len; prog.style.strokeDashoffset = L - len; }
-      let i = 0; nodeLen.forEach((nl, k) => { if (len >= nl - 0.5) i = k; });
-      setReached(i, true);
+      const r = rail.getBoundingClientRect();
+      const p = still.matches ? 1 : Math.min(1, Math.max(0, wide.matches ? (innerHeight * 0.8 - r.top) / (innerHeight * 0.45) : (innerHeight * 0.7 - r.top) / r.height));
+      if (Math.abs(p - last) < 0.004) return;
+      last = p;
+      rail.style.setProperty("--prog", p.toFixed(3));
+      steps.forEach((st, i) => st.classList.toggle("is-on", still.matches || (wide.matches ? p > (i + 0.2) / steps.length : st.getBoundingClientRect().top < innerHeight * 0.7)));
     };
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-    const start = () => {
-      removeEventListener("scroll", request);
-      reached = -2; drawn = -1;
-      if (still.matches) { prog.style.strokeDashoffset = 0; setReached(last, false); return; }
-      anchors(); setReached(-1, false); frame();
-      addEventListener("scroll", request, { passive: true });
-    };
-    addEventListener("resize", () => { if (!still.matches) { anchors(); request(); } });
-    addEventListener("load", () => { if (!still.matches) { anchors(); request(); } });
-    still.addEventListener("change", start);
-    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => routeSvg.classList.toggle("is-paused", !e.isIntersecting)).observe(routeSvg);
-    ctl.addEventListener("click", () => {
-      const paused = routeSvg.classList.toggle("user-paused");
-      ctl.setAttribute("aria-pressed", String(paused)); ctl.textContent = paused ? "Retomar" : "Pausar";
-    });
-    start();
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", () => { last = -1; request(); });
+    still.addEventListener("change", () => { last = -1; request(); });
+    frame();
   }
 
   // Botão flutuante do WhatsApp: aparece depois da abertura e some perto do rodapé.
